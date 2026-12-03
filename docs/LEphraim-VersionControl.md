@@ -4,10 +4,11 @@ Update this document where indicated [look for the brackets!]. Replace text insi
 
 <br>
 
-## [COS119-O]
+# Version Control & Markdown Documentation
 
-- **[Lynroy Ephraim]**
-- **[ 11/30/2026 ]**
+- **Course:** COS119-O
+- **Student:** Lynroy Ephraim
+- **Date:** November 30, 2026
 
 This paper addresses some of the topic matter covered in research and activity this week. Be sure to include reference links below to the research and information you used to complete this assignment.
 
@@ -55,12 +56,23 @@ List the correct Git commands to do the actions listed below in Terminal. Replac
 
 - [git clone repository_url]: Creates a local copy of an existing remote repository.
 - [git config --global user.name "Your Name"]: Set up a global username for your Git commits
-- [git config --global user.email "your-github-email@example.com]: Set-up a global email address. This should match the email associated with my GitHub account. Replace the example address with my actual GitHub email.
+- [git config --global user.email "your-github-email@example.com"]: Set-up a global email address. This should match the email associated with my GitHub account. Replace the example address with my actual GitHub email.
 - [git status]: Show the current state of your working directory and staging area (modified, staged, and untracked files)
 - [git add .]: Adds all changes within the current directory and its subdirectories to the staging area for the next commit. Alternatively, `git add <filename>` stages an individual file.
 - [git commit -m "Describe your changes"]: Creates a new commit with a message explaining the changes being saved.
 - [git log]: Displays the commit history, including commit identifiers, authors, dates, and messages.
 - [git --help]: Displays Git's general help screen and commonly used commands.
+- [git branch --show-current]: Identify your active branch
+- [git switch dev]: Switch to the development branch
+- [git status --short]: Display a concise summary of changes
+- [git diff]: Review unstaged modifications
+- [git diff --cached]: Review staged modifications
+- [git mv]: Move or rename a tracked file
+- [git push origin dev]: Publish development commits
+- [git pull --ff-only origin dev]: Update the current branch from remote `dev`, without creating a merge commit
+- [git log --oneline -5]: Display the five most recent commits
+- [git remote -v]: Verify remote repository connections
+- [git check-ignore .vs/]: Check whether Git ignores the specified directory
 
 **3. Connecting to GitHub using Terminal.**
 HTTPS is the the correct way to connect to GitHub in this course. Describe how you connect to GitHub from Terminal using this protocol. What steps do you take?
