@@ -13,8 +13,9 @@ void Game::ShowMenu() const
 
 void Game::ShowInstructions() const
 {
-    std::cout << "\nReach X to escape the station.\n"
+    std::cout << "\nCollect two power cells (C), then reach X to escape.\n"
               << "P = player, # = wall, . = open tile, X = extraction.\n"
+              << "C = power cell, S = optional scrap. Pick up items by moving onto them.\n"
               << "W/A/S/D + Enter to move. Q + Enter returns to menu.\n"
               << "Blocked moves do not consume a turn.\n";
 }
@@ -57,11 +58,16 @@ void Game::Run()
 void Game::Play()
 {
     player.Reset();
+    station.Reset();
+    inventory.Reset();
     turns = 0;
-    std::cout << "\nEmergency protocol active. Reach extraction (X).\n";
+    std::cout << "\nEmergency protocol active. Recover 2 power cells, then reach X.\n";
     while (running)
     {
-        std::cout << "\nTurn: " << turns << '\n';
+        std::cout << "\nTurn: " << turns
+                  << " | Power cells: " << inventory.Count('C') << "/2"
+                  << " | Scrap: " << inventory.Count('S') << '\n';
+        std::cout << "P=player #=wall .=floor C=cell S=scrap X=exit\n";
         station.Display(player);
         std::cout << "Move (W/A/S/D) or Q: ";
         std::string command;
@@ -89,8 +95,22 @@ void Game::Play()
         }
         player.SetPosition(x, y);
         ++turns;
+        char collected = station.CollectResource(x, y);
+        if (collected == 'C' || collected == 'S')
+        {
+            inventory.Add(collected);
+            if (collected == 'C')
+                std::cout << "Power cell recovered!\n";
+            else
+                std::cout << "Scrap recovered!\n";
+        }
         if (station.IsExtraction(x, y))
         {
+            if (inventory.Count('C') < 2)
+            {
+                std::cout << "Extraction locked. Recover both power cells first.\n";
+                continue;
+            }
             station.Display(player);
             std::cout << "Extraction successful! Turns: " << turns << '\n';
             return;

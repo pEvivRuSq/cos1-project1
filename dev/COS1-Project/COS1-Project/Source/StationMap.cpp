@@ -3,11 +3,16 @@
 
 StationMap::StationMap()
 {
+    Reset();
+}
+
+void StationMap::Reset()
+{
     tiles = {
         {'#','#','#','#','#','#','#','#','#'},
-        {'#','.','.','.','#','.','.','.','#'},
-        {'#','.','#','.','#','.','#','.','#'},
-        {'#','.','#','.','.','.','#','.','#'},
+        {'#','.','C','.','#','.','.','.','#'},
+        {'#','.','#','S','#','.','#','.','#'},
+        {'#','.','#','.','.','C','#','.','#'},
         {'#','.','.','.','#','.','.','X','#'},
         {'#','#','#','#','#','#','#','#','#'}
     };
@@ -40,4 +45,17 @@ bool StationMap::CanMoveTo(int x, int y) const
 bool StationMap::IsExtraction(int x, int y) const
 {
     return CanMoveTo(x, y) && tiles[y][x] == 'X';
+}
+
+char StationMap::CollectResource(int x, int y)
+{
+    if (!CanMoveTo(x, y))
+        return '.';
+    char tile = tiles[y][x];
+    if (tile == 'C' || tile == 'S')
+    {
+        tiles[y][x] = '.';
+        return tile;
+    }
+    return '.';
 }

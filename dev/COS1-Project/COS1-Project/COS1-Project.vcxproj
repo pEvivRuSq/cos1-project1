@@ -141,10 +141,12 @@
   <ItemGroup>
     <ClCompile Include="Source\Player.cpp" />
     <ClCompile Include="Source\StationMap.cpp" />
+    <ClCompile Include="Source\Inventory.cpp" />
     <ClCompile Include="Source\Game.cpp" />
     <ClCompile Include="Source\main.cpp" />
     <ClInclude Include="Include\Player.h" />
     <ClInclude Include="Include\StationMap.h" />
+    <ClInclude Include="Include\Inventory.h" />
     <ClInclude Include="Include\Game.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
