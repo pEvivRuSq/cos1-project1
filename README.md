@@ -12,7 +12,7 @@
 ## 👤 Developer Information
 
 - **Developer:** Lynroy Ephraim
-- **Location:** New York
+- **Location:** Texas
 - **University:** Full Sail University
 - **Course:** COS119-O — Project & Portfolio I
 - **Project:** SECTOR-9: BLACKOUT PROTOCOL
@@ -182,7 +182,21 @@ game that demonstrates my technical knowledge and creativity.
 
 ### Week 2 — Core Development
 
-*Stand-up pending completion of Week 2 development.*
+***Overview**
+
+This week, I expanded SECTOR-9 from a basic exploration prototype into a more functional survival game. The application now includes resource collection, inventory management, a power-cell extraction requirement, improved gameplay feedback, and reusable console input validation based on the Day 3 lecture.
+
+**Challenges**
+
+One of my challenges was keeping my repository organized and understanding how file paths affect Git staging. I also had to consider how the different classes interact, especially when collecting resources and resetting the game. Testing these interactions has helped me better understand how changes in one system can affect another.
+
+**Accomplishments**
+
+I'm particularly proud of the progress made toward a meaningful gameplay loop. The player can explore the station, collect resources, and work toward an extraction objective. I've also improved my understanding of vectors, class responsibilities, exception handling, and using GitHub Issues to manage development tasks.
+
+**Next Steps**
+
+Moving into Week 3, I want to strengthen my ability to understand, explain, and independently modify my existing code. My next development priorities are player health and energy management, followed by enemy encounters. I also want to continue improving my debugging skills and maintaining accurate development documentation.*
 
 ---
 
