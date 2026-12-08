@@ -1,14 +1,14 @@
 #include "../Include/Game.h"
 #include <iostream>
 #include <string>
-#include <stdexcept>
+#include "../Include/Input.h"
 
 void Game::ShowMenu() const
 {
     std::cout << "\n==============================\n"
               << "  SECTOR-9: BLACKOUT PROTOCOL\n"
               << "==============================\n"
-              << "1. New Game\n2. Instructions\n3. Exit\nSelection: ";
+              << "1. New Game\n2. Instructions\n3. Exit\n";
 }
 
 void Game::ShowInstructions() const
@@ -20,34 +20,18 @@ void Game::ShowInstructions() const
               << "Blocked moves do not consume a turn.\n";
 }
 
-int Game::ReadMenuChoice()
-{
-    std::string input;
-    if (!std::getline(std::cin, input))
-    {
-        running = false;
-        return 0;
-    }
-    try
-    {
-        std::size_t consumed = 0;
-        int choice = std::stoi(input, &consumed);
-        if (consumed == input.size() && choice >= 1 && choice <= 3)
-            return choice;
-    }
-    catch (const std::invalid_argument&) {}
-    catch (const std::out_of_range&) {}
-    std::cout << "Invalid selection. Enter 1, 2 or 3.\n";
-    return 0;
-}
-
 void Game::Run()
 {
     running = true;
     while (running)
     {
         ShowMenu();
-        int choice = ReadMenuChoice();
+        int choice = 0;
+        if (!Input::GetNumber("Selection (1-3): ", 1, 3, choice))
+        {
+            running = false;
+            break;
+        }
         if (choice == 1) Play();
         else if (choice == 2) ShowInstructions();
         else if (choice == 3) running = false;

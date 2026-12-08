@@ -14,7 +14,6 @@ private:
 
     void ShowMenu() const;
     void ShowInstructions() const;
-    int ReadMenuChoice();
     void Play();
 
 public:
