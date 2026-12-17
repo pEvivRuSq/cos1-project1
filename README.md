@@ -202,7 +202,37 @@ Moving into Week 3, I want to strengthen my ability to understand, explain, and 
 
 ### Week 3 — Expansion & Refinement
 
-*Stand-up pending completion of Week 3 development.*
+**Overview**
+
+This week, I focused on expanding SECTOR-9's gameplay mechanics while improving code reliability, organization, and maintainability.
+
+**Improvements**
+
+- Expanded gameplay with player health, energy management, and drone combat.
+    
+- Improved input validation using exception handling and reusable functions.
+    
+- Refactored gameplay command handling to reduce unnecessary logic within the Game class.
+    
+
+**Challenges**
+
+My biggest challenges were managing development time, organizing existing code, and maintaining consistency between gameplay systems. Refactoring helped me better understand class responsibilities and the importance of writing maintainable code.
+
+**Accomplishments**
+
+- Successfully completed a full gameplay session with extraction in 15 turns.
+    
+- Collected both required power cells and neutralized the enemy drone.
+    
+- Verified the core gameplay loop through a Visual Studio playtest.
+    
+- Worked on improving code structure without unnecessarily changing existing gameplay.
+    
+
+**Next Steps**
+
+Moving into Week 4, I plan to implement save/load functionality, continue testing edge cases, improve gameplay presentation, and prepare SECTOR-9 for its final showcase..*
 
 ---
 

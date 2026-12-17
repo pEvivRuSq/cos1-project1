@@ -1,7 +1,14 @@
 #include "../Include/Game.h"
-#include <iostream>
-#include <string>
 #include "../Include/Input.h"
+#include <iostream>
+
+namespace
+{
+    constexpr int MoveCost = 2;
+    constexpr int AttackCost = 5;
+    constexpr int PlayerDamage = 25;
+    constexpr int RestRecovery = 20;
+}
 
 void Game::ShowMenu() const
 {
@@ -14,10 +21,13 @@ void Game::ShowMenu() const
 void Game::ShowInstructions() const
 {
     std::cout << "\nCollect two power cells (C), then reach X to escape.\n"
-              << "P = player, # = wall, . = open tile, X = extraction.\n"
-              << "C = power cell, S = optional scrap. Pick up items by moving onto them.\n"
-              << "W/A/S/D + Enter to move. Q + Enter returns to menu.\n"
-              << "Blocked moves do not consume a turn.\n";
+              << "P=player #=wall .=floor C=cell S=scrap D=drone X=exit\n"
+              << "W/A/S/D + Enter: move (2 energy).\n"
+              << "F + Enter: attack an adjacent drone (5 energy).\n"
+              << "R + Enter: rest to recover 20 energy; enemies still act.\n"
+              << "Q + Enter: return to menu.\n"
+              << "Blocked or invalid actions do not consume a turn.\n"
+              << "Survive the drone and escape before your health reaches zero.\n";
 }
 
 void Game::Run()
@@ -39,64 +49,119 @@ void Game::Run()
     std::cout << "Station session ended.\n";
 }
 
+void Game::ShowHud() const
+{
+    std::cout << "\nTurn: " << turns
+              << " | HP: " << player.GetHealth() << "/" << Player::MaxHealth
+              << " | Energy: " << player.GetEnergy() << "/" << Player::MaxEnergy
+              << " | Power cells: " << inventory.Count('C') << "/2"
+              << " | Scrap: " << inventory.Count('S') << '\n';
+    std::cout << "Drone: ";
+    if (enemy.IsAlive())
+        std::cout << enemy.GetHealth() << "/" << Enemy::MaxHealth << " HP\n";
+    else
+        std::cout << "Neutralized\n";
+    std::cout << "P=player #=wall .=floor C=cell S=scrap D=drone X=exit\n";
+    station.Display(player, enemy);
+}
+
+void Game::CollectCurrentTile()
+{
+    char collected = station.CollectResource(player.GetX(), player.GetY());
+    if (collected == 'C' || collected == 'S')
+    {
+        inventory.Add(collected);
+        std::cout << (collected == 'C' ? "Power cell recovered!\n" : "Scrap recovered!\n");
+    }
+}
+
 void Game::Play()
 {
     player.Reset();
     station.Reset();
     inventory.Reset();
+    enemy.Reset();
     turns = 0;
     std::cout << "\nEmergency protocol active. Recover 2 power cells, then reach X.\n";
     while (running)
     {
-        std::cout << "\nTurn: " << turns
-                  << " | Power cells: " << inventory.Count('C') << "/2"
-                  << " | Scrap: " << inventory.Count('S') << '\n';
-        std::cout << "P=player #=wall .=floor C=cell S=scrap X=exit\n";
-        station.Display(player);
-        std::cout << "Move (W/A/S/D) or Q: ";
-        std::string command;
-        if (!std::getline(std::cin, command))
+        ShowHud();
+        Input::GameplayCommand command =
+            Input::ReadGameplayCommand("Move (W/A/S/D), Fight (F), Rest (R), Quit (Q): ");
+        int x = player.GetX();
+        int y = player.GetY();
+        bool moving = true;
+
+        switch (command)
         {
+        case Input::GameplayCommand::MoveUp: --y; break;
+        case Input::GameplayCommand::MoveLeft: --x; break;
+        case Input::GameplayCommand::MoveDown: ++y; break;
+        case Input::GameplayCommand::MoveRight: ++x; break;
+        case Input::GameplayCommand::Attack:
+            moving = false;
+            if (!enemy.IsAdjacentTo(player))
+            {
+                std::cout << "No adjacent drone to attack.\n";
+                continue;
+            }
+            if (!player.SpendEnergy(AttackCost))
+            {
+                std::cout << "Not enough energy. Rest with R.\n";
+                continue;
+            }
+            enemy.TakeDamage(PlayerDamage);
+            std::cout << "Drone hit! " << PlayerDamage << " damage dealt.\n";
+            if (!enemy.IsAlive())
+                std::cout << "Drone neutralized!\n";
+            break;
+        case Input::GameplayCommand::Rest:
+            moving = false;
+            player.RestoreEnergy(RestRecovery);
+            std::cout << "You rest and recover energy.\n";
+            break;
+        case Input::GameplayCommand::ReturnToMenu:
+            return;
+        case Input::GameplayCommand::Invalid:
+            continue;
+        case Input::GameplayCommand::EndOfInput:
             running = false;
             return;
         }
-        int x = player.GetX();
-        int y = player.GetY();
-        if (command == "w" || command == "W") --y;
-        else if (command == "a" || command == "A") --x;
-        else if (command == "s" || command == "S") ++y;
-        else if (command == "d" || command == "D") ++x;
-        else if (command == "q" || command == "Q") return;
-        else
+
+        if (moving)
         {
-            std::cout << "Invalid command. Use W/A/S/D or Q.\n";
-            continue;
-        }
-        if (!station.CanMoveTo(x, y))
-        {
-            std::cout << "Movement blocked.\n";
-            continue;
-        }
-        player.SetPosition(x, y);
-        ++turns;
-        char collected = station.CollectResource(x, y);
-        if (collected == 'C' || collected == 'S')
-        {
-            inventory.Add(collected);
-            if (collected == 'C')
-                std::cout << "Power cell recovered!\n";
-            else
-                std::cout << "Scrap recovered!\n";
-        }
-        if (station.IsExtraction(x, y))
-        {
-            if (inventory.Count('C') < 2)
+            if (!station.CanMoveTo(x, y) || enemy.Occupies(x, y))
             {
-                std::cout << "Extraction locked. Recover both power cells first.\n";
+                std::cout << "Movement blocked.\n";
                 continue;
             }
-            station.Display(player);
-            std::cout << "Extraction successful! Turns: " << turns << '\n';
+            if (!player.SpendEnergy(MoveCost))
+            {
+                std::cout << "Not enough energy. Rest with R.\n";
+                continue;
+            }
+            player.SetPosition(x, y);
+            CollectCurrentTile();
+        }
+
+        ++turns;
+        if (station.IsExtraction(player.GetX(), player.GetY()))
+        {
+            if (inventory.Count('C') >= 2)
+            {
+                ShowHud();
+                std::cout << "Extraction successful! Turns: " << turns << '\n';
+                return;
+            }
+            std::cout << "Extraction locked. Recover both power cells first.\n";
+        }
+
+        enemy.TakeTurn(player, station);
+        if (!player.IsAlive())
+        {
+            ShowHud();
+            std::cout << "Mission failed: your health reached zero.\n";
             return;
         }
     }
