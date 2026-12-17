@@ -1,4 +1,5 @@
 #include "../Include/StationMap.h"
+#include "../Include/Enemy.h"
 #include <iostream>
 
 StationMap::StationMap()
@@ -18,7 +19,7 @@ void StationMap::Reset()
     };
 }
 
-void StationMap::Display(const Player& player) const
+void StationMap::Display(const Player& player, const Enemy& enemy) const
 {
     for (int y = 0; y < static_cast<int>(tiles.size()); ++y)
     {
@@ -26,6 +27,8 @@ void StationMap::Display(const Player& player) const
         {
             if (x == player.GetX() && y == player.GetY())
                 std::cout << 'P';
+            else if (enemy.Occupies(x, y))
+                std::cout << 'D';
             else
                 std::cout << tiles[y][x];
         }

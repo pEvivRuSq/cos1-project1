@@ -89,3 +89,29 @@ bool Input::GetNumber(const std::string& prompt,
             << min << " - " << max << "\n\n";
     }
 }
+
+Input::GameplayCommand Input::ReadGameplayCommand(const std::string& prompt)
+{
+    std::cout << prompt;
+    std::string input;
+
+    if (!std::getline(std::cin, input))
+        return GameplayCommand::EndOfInput;
+
+    if (input.size() == 1)
+    {
+        switch (input[0])
+        {
+        case 'w': case 'W': return GameplayCommand::MoveUp;
+        case 'a': case 'A': return GameplayCommand::MoveLeft;
+        case 's': case 'S': return GameplayCommand::MoveDown;
+        case 'd': case 'D': return GameplayCommand::MoveRight;
+        case 'f': case 'F': return GameplayCommand::Attack;
+        case 'r': case 'R': return GameplayCommand::Rest;
+        case 'q': case 'Q': return GameplayCommand::ReturnToMenu;
+        }
+    }
+
+    std::cout << "Invalid command. Use W/A/S/D, F, R or Q.\n";
+    return GameplayCommand::Invalid;
+}

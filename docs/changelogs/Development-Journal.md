@@ -107,3 +107,109 @@ and playable exploration
 - Finalize Milestone 2 delivery.
 - Begin independent Week 3 development.
 - Expand player health and energy management.
+
+
+## Session 007 — Survival Systems & Code Refinement
+
+**Date:** December 16, 2026  
+**Milestone:** 3 — Expansion & Refinement
+
+### Objective
+
+Expand SECTOR-9 from a resource collection prototype into a turn-based survival experience while improving code quality, reliability, and maintainability.
+
+### Implementation
+
+- Expanded player state with health and energy management.
+    
+- Introduced hostile security drone behavior.
+    
+- Implemented turn-based combat and resting mechanics.
+    
+- Expanded the console HUD to display survival statistics.
+    
+- Refactored gameplay command validation into the Input module.
+    
+- Reviewed numeric input validation using Day 5 lecture concepts.
+    
+
+### Technical Decisions
+
+Gameplay command validation is separated from gameplay execution to improve class responsibilities and reduce unnecessary logic within the Game class.
+
+The initial enemy behavior remains intentionally simple and deterministic to make debugging, testing, and future expansion easier.
+
+### Validation
+
+- Baseline automated regression tests: 10/10 passed.
+    
+- Command refactoring: 140 equivalence comparisons and 5 additional invariant checks passed.
+    
+- Isolated survival gameplay testing: 8 scenarios passed.
+    
+- Windows gameplay session: successful extraction.
+    
+
+Final Windows playthrough statistics:
+
+|Statistic|Result|
+|---|---|
+|Turns|15|
+|Health|84/100|
+|Energy|64/100|
+|Power cells|2/2|
+|Scrap|1|
+|Enemy drone|Neutralized|
+|Extraction|Successful|
+
+Additional Windows edge-case validation and a clean rebuild remain pending.
+
+### Challenges
+
+Managing development time, recovering the development environment, organizing gameplay responsibilities, and maintaining an accurate GitHub workflow were significant challenges during this milestone.
+
+### Lessons Learned
+
+- Refactoring should improve code structure without unnecessarily changing functionality.
+    
+- Automated testing helps identify regressions before integrating new features.
+    
+- Input validation should be reusable and separated from gameplay logic.
+    
+- Local implementation is not equivalent to repository completion until changes are committed and pushed.
+    
+
+### GitHub Issues
+
+- #10 — Health and energy management
+    
+- #11 — Enemy drone AI
+    
+- #12 — Turn-based combat
+    
+- #18 — Gameplay command refactoring
+    
+- #19 — Regression testing
+    
+- #20 — Numeric input validation
+    
+
+### Git Commit
+
+Status: Pending publication to origin/dev.
+
+Proposed commit message:
+
+Implement Week 3 survival systems, combat, and input refactoring
+
+### Next Steps
+
+- Commit and push verified Week 3 changes.
+    
+- Complete remaining Windows input and regression tests.
+    
+- Update GitHub Issues and Project board.
+    
+- Begin Week 4 save/load functionality.
+    
+- Improve gameplay presentation and prepare the final showcase.
