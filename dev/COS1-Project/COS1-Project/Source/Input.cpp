@@ -33,8 +33,9 @@ bool Input::GetNumber(const std::string& prompt,
 
             int number = std::stoi(input, &consumed);
 
-            // Reject partial conversions.
-            if (consumed != input.size())
+            // Reject unexpected characters after the number.
+            if (input.find_first_not_of(" \t\r\n", consumed)
+                != std::string::npos)
             {
                 std::cout << "[ERROR] Unexpected characters in input: "
                     << input << "\n";
