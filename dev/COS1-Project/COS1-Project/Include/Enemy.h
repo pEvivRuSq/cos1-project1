@@ -22,5 +22,6 @@ public:
     bool Occupies(int targetX, int targetY) const;
     bool IsAdjacentTo(const Player& player) const;
     void TakeDamage(int amount);
+    bool RestoreState(int newX, int newY, int newHealth);
     void TakeTurn(Player& player, const StationMap& station);
 };

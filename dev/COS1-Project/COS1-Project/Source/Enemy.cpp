@@ -68,3 +68,13 @@ void Enemy::TakeTurn(Player& player, const StationMap& station)
             x += stepX;
     }
 }
+
+bool Enemy::RestoreState(int newX, int newY, int newHealth)
+{
+    if (newHealth < 0 || newHealth > MaxHealth)
+        return false;
+    x = newX;
+    y = newY;
+    health = newHealth;
+    return true;
+}

@@ -1,6 +1,7 @@
 #include "../Include/StationMap.h"
 #include "../Include/Enemy.h"
 #include <iostream>
+#include <string>
 
 StationMap::StationMap()
 {
@@ -61,4 +62,54 @@ char StationMap::CollectResource(int x, int y)
         return tile;
     }
     return '.';
+}
+
+bool StationMap::HasResource(int x, int y) const
+{
+    return CanMoveTo(x, y) && (tiles[y][x] == 'C' || tiles[y][x] == 'S');
+}
+
+void StationMap::SaveState(std::ostream& output) const
+{
+    for (const auto& row : tiles)
+    {
+        for (char tile : row)
+            output << tile;
+        output << '\n';
+    }
+}
+
+bool StationMap::LoadState(std::istream& input, int& powerCells, int& scrap)
+{
+    StationMap restored;
+    int restoredCells = 0;
+    int restoredScrap = 0;
+    for (auto& row : restored.tiles)
+    {
+        std::string savedRow;
+        if (!(input >> savedRow) || savedRow.size() != row.size())
+            return false;
+
+        for (std::size_t x = 0; x < row.size(); ++x)
+        {
+            char original = row[x];
+            char saved = savedRow[x];
+            if (saved == original)
+                continue;
+            if ((original == 'C' || original == 'S') && saved == '.')
+            {
+                if (original == 'C')
+                    ++restoredCells;
+                else
+                    ++restoredScrap;
+                row[x] = '.';
+            }
+            else
+                return false;
+        }
+    }
+    tiles = restored.tiles;
+    powerCells = restoredCells;
+    scrap = restoredScrap;
+    return true;
 }

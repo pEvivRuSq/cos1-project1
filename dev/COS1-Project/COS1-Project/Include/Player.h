@@ -23,4 +23,5 @@ public:
     bool SpendEnergy(int amount);
     void RestoreEnergy(int amount);
     void TakeDamage(int amount);
+    bool RestoreState(int newX, int newY, int newHealth, int newEnergy);
 };

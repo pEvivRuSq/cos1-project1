@@ -18,7 +18,9 @@ private:
     void ShowInstructions() const;
     void ShowHud() const;
     void CollectCurrentTile();
-    void Play();
+    void Play(bool resume = false);
+    void SaveGame() const;
+    bool LoadGame();
 
 public:
     void Run();
