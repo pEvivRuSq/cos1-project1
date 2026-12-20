@@ -45,16 +45,16 @@ resource management, and survival.
 
 ## ⚙️ Planned Gameplay Features
 
-- [ ] Interactive main menu
+- [x] Interactive main menu
 - [ ] ASCII-based station map
 - [ ] Turn-based player movement
 - [ ] Wall collision and boundary detection
-- [ ] Health and energy management
-- [ ] Resource collection
-- [ ] Inventory management
-- [ ] Hostile security drones
-- [ ] Turn-based combat
-- [ ] Station power management
+- [x] Health and energy management
+- [x] Resource collection
+- [x] Inventory management
+- [x] Hostile security drones
+- [x] Turn-based combat
+- [x] Station power management
 - [ ] Extraction and victory conditions
 - [ ] Save and Load functionality
 
@@ -209,11 +209,11 @@ This week, I focused on expanding SECTOR-9's gameplay mechanics while improving 
 **Improvements**
 
 - Expanded gameplay with player health, energy management, and drone combat.
-    
+
 - Improved input validation using exception handling and reusable functions.
-    
+
 - Refactored gameplay command handling to reduce unnecessary logic within the Game class.
-    
+
 
 **Challenges**
 
@@ -222,23 +222,67 @@ My biggest challenges were managing development time, organizing existing code, 
 **Accomplishments**
 
 - Successfully completed a full gameplay session with extraction in 15 turns.
-    
+
 - Collected both required power cells and neutralized the enemy drone.
-    
+
 - Verified the core gameplay loop through a Visual Studio playtest.
-    
+
 - Worked on improving code structure without unnecessarily changing existing gameplay.
-    
+
 
 **Next Steps**
 
-Moving into Week 4, I plan to implement save/load functionality, continue testing edge cases, improve gameplay presentation, and prepare SECTOR-9 for its final showcase..*
+Moving into Week 4, I plan to implement save/load functionality, continue testing edge cases, improve gameplay presentation, and prepare SECTOR-9 for its final showcase.
 
 ---
 
 ### Week 4 — Final Development & Showcase
 
-*Stand-up pending completion of Week 4 development.*
+
+**Overview**
+
+This week, I focused on completing the core development of SECTOR-9: BLACKOUT PROTOCOL, improving application reliability, implementing persistent gameplay state, and preparing the project for its final showcase.
+
+**Project Wrap-Up**
+
+- Implemented persistent Save and Load functionality.
+
+- Added validation for missing, corrupted, incomplete, and incorrectly formatted save files.
+
+- Improved numerical input validation using exception handling and processed-character tracking.
+
+- Verified gameplay state restoration, New Game resets, and recovery from invalid commands.
+
+- Completed 49 recorded automated QA checks with zero failures.
+
+- Updated project documentation, development records, and GitHub tracking.
+
+- Successfully integrated Milestone 4 into the main branch through a pull request.
+
+
+**Challenges**
+
+My biggest challenges throughout this milestone were time management, validating interconnected gameplay systems, and ensuring that saved information could be restored correctly without introducing new problems.
+
+Automating repetitive tests through PowerShell helped me improve development efficiency while identifying potential issues that could otherwise be overlooked during manual gameplay testing.
+
+**Biggest Takeaway**
+
+One of my biggest accomplishments was transforming an initial console-based exploration prototype into a functional survival and extraction game using object-oriented programming.
+
+Throughout this course, I gained a stronger understanding of class responsibilities, reusable functions, exception handling, vectors, persistent data, regression testing, and version control.
+
+I also learned that successfully compiling an application does not necessarily mean that it behaves correctly. Testing, documentation, and maintainability are equally important parts of software development.
+
+**Future Development**
+
+I would like to continue expanding SECTOR-9 beyond its current console-based implementation. Future improvements could include additional enemy types, advanced enemy pathfinding, expanded station environments, more complex survival mechanics, and eventually a graphical interface.
+
+My personal goal is to become more independent when designing, implementing, debugging, and maintaining larger C++ projects.
+
+SECTOR-9 has provided a valuable foundation for my continued growth as a game developer.
+
+---.*
 
 ---
 
@@ -265,7 +309,7 @@ the project progresses.
 
 ## 🚧 Current Development Status
 
-SECTOR-9 has completed its core gameplay implementation and is undergoing final project closeout.
+SECTOR-9: BLACKOUT PROTOCOL has completed its core course-development milestones.
 
 ### Implemented Features
 
@@ -279,15 +323,81 @@ SECTOR-9 has completed its core gameplay implementation and is undergoing final 
 - Reusable input validation.
 - Persistent Save and Load functionality.
 
-### Quality Assurance
+### Quality Assurance Summary
 
-All 49 recorded Milestone 4 QA checks passed with zero failures.
+| Test Suite               | Passed | Failed |
+| ------------------------ | ------ | ------ |
+| Numeric Input Validation | 16     | 0      |
+| Save and Load            | 13     | 0      |
+| Advanced Regression      | 20     | 0      |
+| **Total**                | **49** | **0**  |
 
-### Future Development
+### Final Development Checklist
 
-Additional enemy types, advanced pathfinding, expanded station levels, and enhanced gameplay presentation remain opportunities for future development.
+- Complete core gameplay implementation.
 
-The current implementation is published to the development branch and is being prepared for final integration and showcase submission.
+- Implement persistent Save and Load functionality.
+
+- Improve numeric input validation.
+
+- Execute automated quality assurance testing.
+
+- Record 49 successful QA checks.
+
+- Create Milestone 4 documentation.
+
+- Commit and push implementation changes.
+
+- Create the final Milestone 4 pull request.
+
+- Successfully integrate Milestone 4 into main.
+
+- Complete final documentation review.
+
+- Verify final GitHub Issues and Project Board statuses.
+
+- Record the final gameplay showcase.
+
+- Update portfolio documentation.
+
+- Submit the final project.
+
+
+### Milestone Status
+
+Core development, persistent gameplay implementation, recorded quality assurance, and repository integration are complete.
+
+SECTOR-9: BLACKOUT PROTOCOL has reached its final course-development milestone, with 49 recorded automated QA checks passed and zero recorded failures.
+
+The remaining activities focus on final documentation review, presentation, portfolio development, and academic submission.
+
+### Future Development Opportunities
+
+- Additional enemy types.
+
+- Advanced enemy pathfinding.
+
+- Expanded station levels.
+
+- More complex survival mechanics.
+
+- Improved gameplay presentation.
+
+- Potential graphical interface development.
+
+
+### Final Reflection
+
+Developing SECTOR-9 strengthened my understanding of object-oriented programming, system integration, debugging, persistent data, and professional development workflows.
+
+The project demonstrated the importance of breaking complex features into manageable tasks, validating functionality throughout development, and maintaining accurate documentation.
+
+First make it work. Then make it better.
+
+
+The Milestone 4 implementation has been successfully integrated into the main branch.
+
+Future development will focus on expanding gameplay depth, enemy behavior, station environments, and presentation.
 
 ---
 
