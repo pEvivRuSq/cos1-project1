@@ -246,6 +246,17 @@ Moving into Week 4, I plan to implement save/load functionality, continue testin
 
 - [Documentation Hub](docs/README.md)
 - [Version Control Documentation](docs/LEphraim-VersionControl.md)
+- [Milestone 3 — Expansion & Refinement](docs/Milestone3.md)
+- [Milestone 4 — Final Development](docs/Milestone4.md)
+- [Development Journal](docs/changelogs/Development-Journal.md)
+
+### Quality Assurance Reports
+
+- [Numeric Input Validation — 16/16 Passed](docs/qa/Milestone4-Numeric-Input-QA.csv)
+- [Save and Load — 13/13 Passed](docs/qa/Milestone4-SaveLoad-QA.csv)
+- [Advanced Regression — 20/20 Passed](docs/qa/Milestone4-Advanced-Regression-QA.csv)
+
+**Total recorded QA checks: 49/49 passed.**
 
 Additional development documentation will be added as
 the project progresses.
@@ -254,11 +265,29 @@ the project progresses.
 
 ## 🚧 Current Development Status
 
-SECTOR-9 is currently in early development.
+SECTOR-9 has completed its core gameplay implementation and is undergoing final project closeout.
 
-The immediate priority is establishing a functional main menu,
-the foundational game classes, a navigable station map,
-and reliable player movement.
+### Implemented Features
+
+- Turn-based station exploration.
+- Player movement and collision detection.
+- Resource collection and inventory management.
+- Health and energy management.
+- Enemy drone behavior and combat.
+- Resting and survival mechanics.
+- Power-cell extraction requirements.
+- Reusable input validation.
+- Persistent Save and Load functionality.
+
+### Quality Assurance
+
+All 49 recorded Milestone 4 QA checks passed with zero failures.
+
+### Future Development
+
+Additional enemy types, advanced pathfinding, expanded station levels, and enhanced gameplay presentation remain opportunities for future development.
+
+The current implementation is published to the development branch and is being prepared for final integration and showcase submission.
 
 ---
 
