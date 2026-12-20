@@ -121,17 +121,17 @@ Expand SECTOR-9 from a resource collection prototype into a turn-based survival 
 ### Implementation
 
 - Expanded player state with health and energy management.
-    
+
 - Introduced hostile security drone behavior.
-    
+
 - Implemented turn-based combat and resting mechanics.
-    
+
 - Expanded the console HUD to display survival statistics.
-    
+
 - Refactored gameplay command validation into the Input module.
-    
+
 - Reviewed numeric input validation using Day 5 lecture concepts.
-    
+
 
 ### Technical Decisions
 
@@ -142,13 +142,13 @@ The initial enemy behavior remains intentionally simple and deterministic to mak
 ### Validation
 
 - Baseline automated regression tests: 10/10 passed.
-    
+
 - Command refactoring: 140 equivalence comparisons and 5 additional invariant checks passed.
-    
+
 - Isolated survival gameplay testing: 8 scenarios passed.
-    
+
 - Windows gameplay session: successful extraction.
-    
+
 
 Final Windows playthrough statistics:
 
@@ -171,57 +171,80 @@ Managing development time, recovering the development environment, organizing ga
 ### Lessons Learned
 
 - Refactoring should improve code structure without unnecessarily changing functionality.
-    
+
 - Automated testing helps identify regressions before integrating new features.
-    
+
 - Input validation should be reusable and separated from gameplay logic.
-    
+
 - Local implementation is not equivalent to repository completion until changes are committed and pushed.
-    
+
 
 ### GitHub Issues
 
 - #10 — Health and energy management
-    
+
 - #11 — Enemy drone AI
-    
+
 - #12 — Turn-based combat
 
 - #13 — Save and Load functionality.
-    
+
 - #18 — Gameplay command refactoring
-    
+
 - #19 — Regression and edge-case testing
-    
+
 - #20 — Numeric input validation
 
 ### Published Implementation Commits
 
-4114dca — Numeric input improvements.
+- `4114dca` — Improved numeric input whitespace handling and validation.
 
-648be0f — Numeric input QA.
+- `648be0f` — Verified numeric input validation with 16 automated tests.
 
-a0b87fc — Save/Load implementation and advanced regression QA 
-   
+- `a0b87fc` — Implemented persistent Save and Load systems and verified advanced regression tests.
+
+- `32b0882` — Finalized Milestone 4 documentation, QA records, and development reporting.
+
+
+### Final Repository Integration
+
+- Pull request: #31
+
+- Source branch: `dev`
+
+- Destination branch: `main`
+
+- Merge commit: `db7f760`
+
+- Integration status: Successfully merged.
+
+
+[View Milestone 4 Pull Request](https://github.com/pEvivRuSq/cos1-project1/pull/31)
+
 
 ### Git Commit
 
-Status: Pending publication to origin/dev.
+**Status:** Successfully committed, pushed, and integrated into main.
 
-Proposed commit message:
+- Implementation commit: `98d9797`
 
-Implement Week 3 survival systems, combat, and input refactoring
+- Pull request: #21
+
+- Main integration commit: `2d9b9c2`
+
+
+Week 3 survival systems, combat mechanics, input refactoring, and documentation were successfully published to GitHub.
 
 ### Next Steps
 
 - Commit and push verified Week 3 changes.
-    
+
 - Complete remaining Windows input and regression tests.
-    
+
 - Update GitHub Issues and Project board.
-    
+
 - Begin Week 4 save/load functionality.
-    
+
 - Improve gameplay presentation and prepare the final showcase.
 
 ---
@@ -314,4 +337,31 @@ Breaking development into smaller tasks and using automated testing helped impro
 
 ### Milestone Status
 
-Core implementation and recorded QA are complete. Final integration, presentation, and submission remain pending.
+Core development, persistent gameplay implementation, recorded quality assurance, and repository integration are complete.
+
+SECTOR-9: BLACKOUT PROTOCOL has reached its final course-development milestone, with 49 recorded automated QA checks passed and zero recorded failures.
+
+The remaining activities focus on final documentation review, presentation, portfolio development, and academic submission.
+
+### Future Development Opportunities
+
+- Additional enemy types.
+
+- Advanced enemy pathfinding.
+
+- Expanded station levels.
+
+- More complex survival mechanics.
+
+- Improved gameplay presentation.
+
+- Potential graphical interface development.
+
+
+### Final Reflection
+
+Developing SECTOR-9 strengthened my understanding of object-oriented programming, system integration, debugging, persistent data, and professional development workflows.
+
+The project demonstrated the importance of breaking complex features into manageable tasks, validating functionality throughout development, and maintaining accurate documentation.
+
+First make it work. Then make it better.
