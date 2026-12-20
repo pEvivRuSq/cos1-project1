@@ -186,13 +186,23 @@ Managing development time, recovering the development environment, organizing ga
 - #11 — Enemy drone AI
     
 - #12 — Turn-based combat
+
+- #13 — Save and Load functionality.
     
 - #18 — Gameplay command refactoring
     
-- #19 — Regression testing
+- #19 — Regression and edge-case testing
     
 - #20 — Numeric input validation
-    
+
+### Published Implementation Commits
+
+4114dca — Numeric input improvements.
+
+648be0f — Numeric input QA.
+
+a0b87fc — Save/Load implementation and advanced regression QA 
+   
 
 ### Git Commit
 
@@ -213,3 +223,95 @@ Implement Week 3 survival systems, combat, and input refactoring
 - Begin Week 4 save/load functionality.
     
 - Improve gameplay presentation and prepare the final showcase.
+
+---
+
+## Week 3 — Publication Closeout
+
+The previously pending Week 3 implementation was successfully committed and pushed.
+
+- Implementation commit: `98d9797`
+- Pull request: #21
+- Main integration commit: `2d9b9c2`
+
+Week 3 development progressed into Milestone 4 testing and persistent gameplay implementation.
+
+---
+
+## Week 4 — Final Development & Quality Assurance
+
+**Date:** December 19, 2026
+
+### Objective
+
+Complete the core gameplay implementation, introduce persistent gameplay state, strengthen application reliability, and prepare SECTOR-9 for final submission.
+
+### Implementation
+
+- Implemented persistent Save and Load functionality.
+- Added save format version identification.
+- Improved numerical input validation and whitespace handling.
+- Added handling for missing and invalid save data.
+- Verified restoration of progressed gameplay state.
+- Verified New Game resets and invalid command handling.
+- Preserved existing survival, combat, and extraction mechanics.
+
+### Technical Decisions
+
+Reusable input validation remains separated from gameplay execution to maintain clear class responsibilities.
+
+Save data validation helps prevent invalid or incomplete data from being accepted during loading.
+
+Runtime-generated save files are excluded from the implementation commit to avoid publishing temporary gameplay data.
+
+### Quality Assurance
+
+| Test Suite | Passed | Failed |
+|---|---:|---:|
+| Numeric Input Validation | 16 | 0 |
+| Save and Load | 13 | 0 |
+| Advanced Regression | 20 | 0 |
+| Total | 49 | 0 |
+
+Automated PowerShell testing was used to verify application behavior and record reproducible QA evidence.
+
+### Challenges
+
+Time management, interconnected gameplay systems, persistent data validation, and regression testing were the primary development challenges.
+
+Breaking development into smaller tasks and using automated testing helped improve development efficiency.
+
+### Lessons Learned
+
+- Successful compilation does not guarantee correct behavior.
+- Input validation is essential for reliable applications.
+- Persistent data must be validated before restoration.
+- Automated testing reduces repetitive verification work.
+- GitHub Issues and Project Boards support organized development.
+- Refactoring improves maintainability without unnecessarily changing gameplay.
+
+### GitHub Issues
+
+- #13 — Save and Load functionality.
+- #19 — Regression and edge-case testing.
+- #20 — Numeric input validation.
+
+### Published Implementation Commits
+
+- `4114dca` — Numeric input improvements.
+- `648be0f` — Numeric input QA.
+- `a0b87fc` — Save/Load implementation and advanced regression QA.
+
+### Next Steps
+
+- Finalize project documentation.
+- Review GitHub Project Board.
+- Create the final Milestone 4 pull request.
+- Complete repository integration after review.
+- Record the final gameplay showcase.
+- Update portfolio documentation.
+- Submit the final project.
+
+### Milestone Status
+
+Core implementation and recorded QA are complete. Final integration, presentation, and submission remain pending.

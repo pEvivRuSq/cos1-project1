@@ -41,3 +41,15 @@ void Player::TakeDamage(int amount)
     if (amount > 0)
         health -= std::min(amount, health);
 }
+
+bool Player::RestoreState(int newX, int newY, int newHealth, int newEnergy)
+{
+    if (newHealth <= 0 || newHealth > MaxHealth ||
+        newEnergy < 0 || newEnergy > MaxEnergy)
+        return false;
+    x = newX;
+    y = newY;
+    health = newHealth;
+    energy = newEnergy;
+    return true;
+}

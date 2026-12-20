@@ -11,6 +11,7 @@ namespace Input
         MoveRight,
         Attack,
         Rest,
+        Save,
         ReturnToMenu,
         Invalid,
         EndOfInput

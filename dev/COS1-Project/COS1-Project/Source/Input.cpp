@@ -33,8 +33,9 @@ bool Input::GetNumber(const std::string& prompt,
 
             int number = std::stoi(input, &consumed);
 
-            // Reject partial conversions.
-            if (consumed != input.size())
+            // Reject unexpected characters after the number.
+            if (input.find_first_not_of(" \t\r\n", consumed)
+                != std::string::npos)
             {
                 std::cout << "[ERROR] Unexpected characters in input: "
                     << input << "\n";
@@ -108,10 +109,11 @@ Input::GameplayCommand Input::ReadGameplayCommand(const std::string& prompt)
         case 'd': case 'D': return GameplayCommand::MoveRight;
         case 'f': case 'F': return GameplayCommand::Attack;
         case 'r': case 'R': return GameplayCommand::Rest;
+        case 'v': case 'V': return GameplayCommand::Save;
         case 'q': case 'Q': return GameplayCommand::ReturnToMenu;
         }
     }
 
-    std::cout << "Invalid command. Use W/A/S/D, F, R or Q.\n";
+    std::cout << "Invalid command. Use W/A/S/D, F, R, V or Q.\n";
     return GameplayCommand::Invalid;
 }
